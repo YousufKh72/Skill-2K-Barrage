@@ -1,0 +1,1021 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "100x-engineer-skill",
+      "path": "repos/100x-engineer-skill",
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill.git",
+      "commit": "c14a9a6d9400f3e09e4595332f3e416475c60837",
+      "license": "MIT",
+      "skills": 28
+    },
+    {
+      "id": "Claude-BugHunter",
+      "path": "repos/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "commit": "3174adf992df1b790f3551b8a530888e38609a7b",
+      "license": "MIT",
+      "skills": 85
+    },
+    {
+      "id": "ECC",
+      "path": "repos/ECC",
+      "url": "https://github.com/affaan-m/ECC.git",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "license": "MIT",
+      "skills": 1089
+    },
+    {
+      "id": "anatomy",
+      "path": "repos/anatomy",
+      "url": "https://github.com/wheresryan22/anatomy.git",
+      "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "andrej-karpathy-skills",
+      "path": "repos/andrej-karpathy-skills",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills.git",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "license": "none-found",
+      "skills": 1
+    },
+    {
+      "id": "awesome-agent-skills",
+      "path": "repos/awesome-agent-skills",
+      "url": "https://github.com/VoltAgent/awesome-agent-skills",
+      "commit": "e299ea59dfc94372b4d779c1de4fe98424a27782",
+      "license": "MIT",
+      "skills": 0
+    },
+    {
+      "id": "awesome-claude-video-skills",
+      "path": "repos/awesome-claude-video-skills",
+      "url": "https://github.com/zhuyansen/awesome-claude-video-skills.git",
+      "commit": "f0475845b4e130757510b4140eb835f159206758",
+      "license": "unknown",
+      "skills": 0
+    },
+    {
+      "id": "build-your-own-x",
+      "path": "repos/build-your-own-x",
+      "url": "https://github.com/codecrafters-io/build-your-own-x.git",
+      "commit": "94e4be4102452119008fe47199f3cb915abe0c50",
+      "license": "none-found",
+      "skills": 0
+    },
+    {
+      "id": "caveman",
+      "path": "repos/caveman",
+      "url": "https://github.com/JuliusBrussee/caveman.git",
+      "commit": "c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4",
+      "license": "Apache-2.0",
+      "skills": 28
+    },
+    {
+      "id": "claude-animation-skill",
+      "path": "repos/claude-animation-skill",
+      "url": "https://github.com/buildwithhanif/claude-animation-skill.git",
+      "commit": "4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "claude-howto",
+      "path": "repos/claude-howto",
+      "url": "https://github.com/luongnv89/claude-howto.git",
+      "commit": "5609e68a6ce838579e15fd31ceb6025be08841df",
+      "license": "MIT",
+      "skills": 43
+    },
+    {
+      "id": "claude-seo",
+      "path": "repos/claude-seo",
+      "url": "https://github.com/AgriciDaniel/claude-seo.git",
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "license": "MIT",
+      "skills": 40
+    },
+    {
+      "id": "claude-skills",
+      "path": "repos/claude-skills",
+      "url": "https://github.com/alirezarezvani/claude-skills",
+      "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "license": "MIT",
+      "skills": 502
+    },
+    {
+      "id": "hyperframes",
+      "path": "repos/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes.git",
+      "commit": "c328763ae0f2a1eac694273d1e92cd7d3062bbe6",
+      "license": "Apache-2.0",
+      "skills": 29
+    },
+    {
+      "id": "i-have-adhd",
+      "path": "repos/i-have-adhd",
+      "url": "https://github.com/ayghri/i-have-adhd",
+      "commit": "cac5dd3efd9edbc241056c5059e0d7cf6da89311",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "icm-architect",
+      "path": "repos/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect.git",
+      "commit": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "img2threejs",
+      "path": "repos/img2threejs",
+      "url": "https://github.com/img2threejs/img2threejs.git",
+      "commit": "0c0c49bc168e648dbaf9c8c080474de0b3a941b6",
+      "license": "Apache-2.0",
+      "skills": 1
+    },
+    {
+      "id": "lemo-opuscar",
+      "path": "repos/lemo-opuscar",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar.git",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "marketingskills",
+      "path": "repos/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "license": "MIT",
+      "skills": 53
+    },
+    {
+      "id": "nuwa-skill",
+      "path": "repos/nuwa-skill",
+      "url": "https://github.com/alchaincyf/nuwa-skill.git",
+      "commit": "03081bf8e090319ab871d8289ef09cc12a42a119",
+      "license": "MIT",
+      "skills": 16
+    },
+    {
+      "id": "obsidian-skills",
+      "path": "repos/obsidian-skills",
+      "url": "https://github.com/obsidianmd/obsidian-skills",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "license": "MIT",
+      "skills": 7
+    },
+    {
+      "id": "planning-with-files",
+      "path": "repos/planning-with-files",
+      "url": "https://github.com/OthmanAdi/planning-with-files",
+      "commit": "130035dd645a8bf99008d07e9585680996b2067f",
+      "license": "MIT",
+      "skills": 19
+    },
+    {
+      "id": "ponytail",
+      "path": "repos/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail.git",
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "license": "MIT",
+      "skills": 12
+    },
+    {
+      "id": "remotion",
+      "path": "repos/remotion",
+      "url": "https://github.com/remotion-dev/remotion.git",
+      "commit": "e23559c407c47c3bd79fc147e2ff16d621fad9fb",
+      "license": "MIT",
+      "skills": 83
+    },
+    {
+      "id": "sentry-agent-plugin",
+      "path": "repos/sentry-agent-plugin",
+      "url": "https://github.com/getsentry/agent-plugin.git",
+      "commit": "a6b5dffbe228a87593c4678864f1c6e5a2bef085",
+      "license": "MIT",
+      "skills": 8
+    },
+    {
+      "id": "taste-skill",
+      "path": "repos/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill.git",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "three.js",
+      "path": "repos/three.js",
+      "url": "https://github.com/mrdoob/three.js.git",
+      "commit": "0f9ea4b144ce62dc49cc1a5be9e97f5b4d5af3d5",
+      "license": "MIT",
+      "skills": 0
+    },
+    {
+      "id": "video-shotcraft",
+      "path": "repos/video-shotcraft",
+      "url": "https://github.com/Vincentwei1021/video-shotcraft",
+      "commit": "4f563b92a0faa6d401ed67249c369609cc304c60",
+      "license": "Apache-2.0",
+      "skills": 1
+    },
+    {
+      "id": "X2V-AI-Images-Videos-skill",
+      "path": "video/avatars/X2V-AI-Images-Videos-skill",
+      "url": "https://github.com/xinyiqin/X2V-AI-Images-Videos-skill",
+      "commit": "77e3493e7c8a98fe2c875a9d187b030acc4725fc",
+      "license": "none-found",
+      "skills": 1
+    },
+    {
+      "id": "ai-digital-human",
+      "path": "video/avatars/ai-digital-human",
+      "url": "https://github.com/0xMomo-NGClubs/ai-digital-human",
+      "commit": "078fd4e6f561eb28b9667643e703155570f3255a",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "avatar-mix",
+      "path": "video/avatars/avatar-mix",
+      "url": "https://github.com/Upload-Post/avatar-mix",
+      "commit": "01f91ad5b0e1e16b727f72aa8480b0373828b44b",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "avatar-skills",
+      "path": "video/avatars/avatar-skills",
+      "url": "https://github.com/puntorigen/avatar-skills",
+      "commit": "8d0c1d0de848c3b189b99763396a688877f7ceb0",
+      "license": "MIT",
+      "skills": 46
+    },
+    {
+      "id": "football-prediction-avatar-video",
+      "path": "video/avatars/football-prediction-avatar-video",
+      "url": "https://github.com/zlong6943-commits/football-prediction-avatar-video",
+      "commit": "65f67faf8276d48490099aaa19e1176ca9f353d1",
+      "license": "none-found",
+      "skills": 1
+    },
+    {
+      "id": "kanvis-video",
+      "path": "video/avatars/kanvis-video",
+      "url": "https://github.com/Kanvis-chen/kanvis-video",
+      "commit": "5ed6d1f4e649499ae43bf03ee9e4d8755bc3d1cd",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "lanshu-create-ai-presenter-video",
+      "path": "video/avatars/lanshu-create-ai-presenter-video",
+      "url": "https://github.com/cclank/lanshu-create-ai-presenter-video",
+      "commit": "03efc604d3672c59537918101ca95b2dd1afe13a",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "lipnardo",
+      "path": "video/avatars/lipnardo",
+      "url": "https://github.com/AgriciDaniel/lipnardo",
+      "commit": "cb1c4090fe32bc84e055bf2e957de0add33687a1",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "heygen-skills",
+      "path": "video/avatars/skills",
+      "url": "https://github.com/heygen-com/skills",
+      "commit": "1bd5e4d33a028dfed3abf504c5e3dd644fb9ea8a",
+      "license": "MIT",
+      "skills": 4
+    },
+    {
+      "id": "talking-avatar-video-skill",
+      "path": "video/avatars/talking-avatar-video-skill",
+      "url": "https://github.com/beatra-ai/talking-avatar-video-skill",
+      "commit": "f21453008ddeb495b66c0111a0b8c3be32acb08b",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "Adobe_Premiere_Pro_MCP",
+      "path": "video/editing/Adobe_Premiere_Pro_MCP",
+      "url": "https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP",
+      "commit": "b644313abcd92b6bd0529dfa56542c314a580b8d",
+      "license": "MIT",
+      "skills": 3
+    },
+    {
+      "id": "FireRed-OpenStoryline",
+      "path": "video/editing/FireRed-OpenStoryline",
+      "url": "https://github.com/FireRedTeam/FireRed-OpenStoryline",
+      "commit": "c9e945215586f45c12a61c1951ee9a8e9c43a027",
+      "license": "Apache-2.0",
+      "skills": 7
+    },
+    {
+      "id": "OpenChatCut",
+      "path": "video/editing/OpenChatCut",
+      "url": "https://github.com/0xsline/OpenChatCut",
+      "commit": "1d555c2b0684fd765a97652e5ce59989cb8cfed2",
+      "license": "AGPL-3.0",
+      "skills": 31
+    },
+    {
+      "id": "baocut",
+      "path": "video/editing/baocut",
+      "url": "https://github.com/JimLiu/baocut",
+      "commit": "fac3af914485123581e4a2fd1a493eb52be100e1",
+      "license": "unknown",
+      "skills": 27
+    },
+    {
+      "id": "cartcut",
+      "path": "video/editing/cartcut",
+      "url": "https://github.com/cartesiancs/cartcut",
+      "commit": "04a21fda7419309204867b0b1c57a4aa872c67e4",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "chengfeng-videocut-skills",
+      "path": "video/editing/chengfeng-videocut-skills",
+      "url": "https://github.com/Agentchengfeng/chengfeng-videocut-skills",
+      "commit": "a33b43e08c34fa8beeb5e78498e852f4e80975a5",
+      "license": "Apache-2.0",
+      "skills": 8
+    },
+    {
+      "id": "claude-shorts",
+      "path": "video/editing/claude-shorts",
+      "url": "https://github.com/AgriciDaniel/claude-shorts",
+      "commit": "a369fad9d84287edbb8fa3ab515f268e770f683b",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "claude-video-effects",
+      "path": "video/editing/claude-video-effects",
+      "url": "https://github.com/Vibha-Ramprakash/claude-video-effects",
+      "commit": "0d0b3aae07cfcd2c87802cbb73f98bac673ef0ff",
+      "license": "unknown",
+      "skills": 1
+    },
+    {
+      "id": "ghost-editor",
+      "path": "video/editing/ghost-editor",
+      "url": "https://github.com/kurbaitaev/ghost-editor",
+      "commit": "68584c7f4eb73690bb9f5b63c4039149222f16fc",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "motion-graphics",
+      "path": "video/editing/motion-graphics",
+      "url": "https://github.com/Barty-Bart/motion-graphics",
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "license": "MIT",
+      "skills": 6
+    },
+    {
+      "id": "Raven",
+      "path": "video/explainers/Raven",
+      "url": "https://github.com/EverMind-AI/Raven",
+      "commit": "da4bae0a269ec2c287ca76d53aba1886e584f4c4",
+      "license": "Apache-2.0",
+      "skills": 37
+    },
+    {
+      "id": "cinematic-skill",
+      "path": "video/explainers/cinematic-skill",
+      "url": "https://github.com/Moh4696/cinematic-skill",
+      "commit": "bf435561c6203f90f971300efe952b68b5ec3417",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "dashi-animationstyle",
+      "path": "video/explainers/dashi-animationstyle",
+      "url": "https://github.com/chuspeeism/dashi-animationstyle",
+      "commit": "aa620f3b859aa5d191b783b2eb0fb59263731c76",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "explainroo",
+      "path": "video/explainers/explainroo",
+      "url": "https://github.com/vincentsch/explainroo",
+      "commit": "5dbd3af80c278d3646afd0da0a4e524032cf52d8",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "hand-drawn-explainer-video-nikola",
+      "path": "video/explainers/hand-drawn-explainer-video-nikola",
+      "url": "https://github.com/hi-nikola/hand-drawn-explainer-video-nikola",
+      "commit": "3ee5d1c01fe8d34f5162c4aace418753f85bd0d9",
+      "license": "Apache-2.0",
+      "skills": 1
+    },
+    {
+      "id": "manim_skill",
+      "path": "video/explainers/manim_skill",
+      "url": "https://github.com/adithya-s-k/manim_skill",
+      "commit": "cef045011722d285692e3381d12d4d637da56e18",
+      "license": "MIT",
+      "skills": 3
+    },
+    {
+      "id": "mortiflix-oss",
+      "path": "video/explainers/mortiflix-oss",
+      "url": "https://github.com/GTKottman/mortiflix-oss",
+      "commit": "0e94b735ecac8e1238a9c1cfd6ad203c3c89006d",
+      "license": "AGPL-3.0",
+      "skills": 11
+    },
+    {
+      "id": "vibe-knowledge-film",
+      "path": "video/explainers/vibe-knowledge-film",
+      "url": "https://github.com/HeyChengC/vibe-knowledge-film",
+      "commit": "f3e65d397fb7b2d43af7cf809f9befb1b4148f10",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "vox-director",
+      "path": "video/explainers/vox-director",
+      "url": "https://github.com/Alisa0808/vox-director",
+      "commit": "6a85a7c341610442a6a5b1885e6e0217ab82a11f",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "wallstreet-explainer",
+      "path": "video/explainers/wallstreet-explainer",
+      "url": "https://github.com/HeyChengC/wallstreet-explainer",
+      "commit": "e225c03c804dc771a350b3a56f331e1c360a736c",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "agent-video-toolkit",
+      "path": "video/frameworks-toolkits/agent-video-toolkit",
+      "url": "https://github.com/digitalsamba/agent-video-toolkit",
+      "commit": "8938de198bd1c733e7db840b473dbf1078ff33c2",
+      "license": "MIT",
+      "skills": 17
+    },
+    {
+      "id": "bang-motion",
+      "path": "video/frameworks-toolkits/bang-motion",
+      "url": "https://github.com/bangtutorial/bang-motion",
+      "commit": "c1aa65e921c970d858705fcb4a53a8294d1a4131",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "hypit",
+      "path": "video/frameworks-toolkits/hypit",
+      "url": "https://github.com/hypit-ai/hypit",
+      "commit": "c9e204415253734f522aac392c40fc944ffd2812",
+      "license": "Apache-2.0",
+      "skills": 1
+    },
+    {
+      "id": "line-art-animation",
+      "path": "video/frameworks-toolkits/line-art-animation",
+      "url": "https://github.com/JDhruv14/line-art-animation",
+      "commit": "f9be468823ce9efa763be038dca1a90077d2404e",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "narrator-ai-cli-skill",
+      "path": "video/frameworks-toolkits/narrator-ai-cli-skill",
+      "url": "https://github.com/NarratorAI-Studio/narrator-ai-cli-skill",
+      "commit": "4b17c6f2175bd532c92db778a847f8fb6bdd3177",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "openmotion",
+      "path": "video/frameworks-toolkits/openmotion",
+      "url": "https://github.com/nexu-io/openmotion",
+      "commit": "c6e3feca2e6c2bd4a8f940d43b9792cc0c9eaa43",
+      "license": "Apache-2.0",
+      "skills": 432
+    },
+    {
+      "id": "remotion-skills",
+      "path": "video/frameworks-toolkits/skills",
+      "url": "https://github.com/remotion-dev/skills",
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "license": "none-found",
+      "skills": 14
+    },
+    {
+      "id": "vibe-motion--skills",
+      "path": "video/frameworks-toolkits/vibe-motion--skills",
+      "url": "https://github.com/vibe-motion/skills",
+      "commit": "f558ec411484b7b20893dff0a1d4408dd386044c",
+      "license": "none-found",
+      "skills": 17
+    },
+    {
+      "id": "vork",
+      "path": "video/frameworks-toolkits/vork",
+      "url": "https://github.com/voyager-so/vork",
+      "commit": "d76dcca1470eac100820e24a57847fbf44799e46",
+      "license": "unknown",
+      "skills": 1
+    },
+    {
+      "id": "Archscribe",
+      "path": "video/motion-graphics/Archscribe",
+      "url": "https://github.com/lazypay/Archscribe",
+      "commit": "46ea42cfc6c557ab238867c390bb18320fd36769",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "anidoodle",
+      "path": "video/motion-graphics/anidoodle",
+      "url": "https://github.com/alexgreensh/anidoodle",
+      "commit": "4ae27d2c281fcfd01bce87ab13dc5ad4df81a795",
+      "license": "Apache-2.0",
+      "skills": 2
+    },
+    {
+      "id": "animation-styles",
+      "path": "video/motion-graphics/animation-styles",
+      "url": "https://github.com/deenukhan/animation-styles",
+      "commit": "7f7afbd4c5a216135e51be354cb245dcfabedb3a",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "eian-riso-broll",
+      "path": "video/motion-graphics/eian-riso-broll",
+      "url": "https://github.com/YIAN6557/eian-riso-broll",
+      "commit": "e782ad7051f5fce1ca371523c144f4cb78ab5c40",
+      "license": "unknown",
+      "skills": 1
+    },
+    {
+      "id": "gbro-collage-broll",
+      "path": "video/motion-graphics/gbro-collage-broll",
+      "url": "https://github.com/pyang5166/gbro-collage-broll",
+      "commit": "a1a4ee2e2abf7d44e460026b706d0c72c2cf8a91",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "gif-factory",
+      "path": "video/motion-graphics/gif-factory",
+      "url": "https://github.com/WoYun520/gif-factory",
+      "commit": "e89003a4a6ca4fd0e9e39c8859851b58c82bc368",
+      "license": "MIT",
+      "skills": 6
+    },
+    {
+      "id": "lanshu-animated-architecture-diagram",
+      "path": "video/motion-graphics/lanshu-animated-architecture-diagram",
+      "url": "https://github.com/cclank/lanshu-animated-architecture-diagram",
+      "commit": "c17f5b4e5de99d3603b364530ad04d930d038d24",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "live-panel-skill",
+      "path": "video/motion-graphics/live-panel-skill",
+      "url": "https://github.com/ythx-101/live-panel-skill",
+      "commit": "d5aa86d8a5729cea2c78f083df672977f168a147",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "lottie",
+      "path": "video/motion-graphics/lottie",
+      "url": "https://github.com/diffusionstudio/lottie",
+      "commit": "3c72912fad543897f90045ed4d355813837927fc",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "pixel2motion",
+      "path": "video/motion-graphics/pixel2motion",
+      "url": "https://github.com/nolangz/pixel2motion",
+      "commit": "e9faedb28930df0da2acf17da00c80730a78cfe8",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "ancient-rap-battle",
+      "path": "video/music-videos/ancient-rap-battle",
+      "url": "https://github.com/10291124jcjc-dotcom/ancient-rap-battle",
+      "commit": "2a9219ae9dee0b22ed676bdd34448891e361629d",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "claude-music-video",
+      "path": "video/music-videos/claude-music-video",
+      "url": "https://github.com/TheMarco/claude-music-video",
+      "commit": "91f2d7c9e5ad8f7af3c6504f64d104c4488ebf0a",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "claude-mv-skill",
+      "path": "video/music-videos/claude-mv-skill",
+      "url": "https://github.com/Joker-chichi/claude-mv-skill",
+      "commit": "2ccf0c6ad31f27bb67e4a81e045e912f0a7d3e23",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "dancing-notes",
+      "path": "video/music-videos/dancing-notes",
+      "url": "https://github.com/SyanChen7/dancing-notes",
+      "commit": "f74c0eb98bd7de482f00569bdc0daae14c4753db",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "lyric-mv-kit",
+      "path": "video/music-videos/lyric-mv-kit",
+      "url": "https://github.com/archerzjp-dev/lyric-mv-kit",
+      "commit": "18f5e6eae38f00ff93ed4e903e98d729916b6947",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "music-mv",
+      "path": "video/music-videos/music-mv",
+      "url": "https://github.com/Win-Hao/music-mv",
+      "commit": "4be9cf255ad69abb6de6411f89a8cd34137da57e",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "paint-mv-skills",
+      "path": "video/music-videos/paint-mv-skills",
+      "url": "https://github.com/lintsinghua/paint-mv-skills",
+      "commit": "ca8f5f75f186d590e687542b106aa73ceff9133c",
+      "license": "MIT",
+      "skills": 4
+    },
+    {
+      "id": "paper-vinyl",
+      "path": "video/music-videos/paper-vinyl",
+      "url": "https://github.com/Rain-dust/paper-vinyl",
+      "commit": "dde15fae2e0020906c1ea0ae70e1de31609d87df",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "rhythm-dancer-video",
+      "path": "video/music-videos/rhythm-dancer-video",
+      "url": "https://github.com/022512db-netizen/rhythm-dancer-video",
+      "commit": "8e2d36dcdaf366d665d39c71df0b5a81e291f89a",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "vocaloid-style-mv-pipeline",
+      "path": "video/music-videos/vocaloid-style-mv-pipeline",
+      "url": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline",
+      "commit": "1b13be4d16691efec540ef6aee25ed8a0ca5c317",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "guizang-product-video-skill",
+      "path": "video/promo-demos/guizang-product-video-skill",
+      "url": "https://github.com/op7418/guizang-product-video-skill",
+      "commit": "18842e0f49a9eb2b8c00cc065ec37b314e235aaa",
+      "license": "AGPL-3.0",
+      "skills": 1
+    },
+    {
+      "id": "hyperframes-motion-director",
+      "path": "video/promo-demos/hyperframes-motion-director",
+      "url": "https://github.com/geekjourneyx/hyperframes-motion-director",
+      "commit": "0b66750322ccb50ae56ace5a8d361da2c1f65400",
+      "license": "AGPL-3.0",
+      "skills": 1
+    },
+    {
+      "id": "motion-graphics-skills",
+      "path": "video/promo-demos/motion-graphics-skills",
+      "url": "https://github.com/charlie947/motion-graphics-skills",
+      "commit": "229022ebca76972e119e36ada23a1648d51665ab",
+      "license": "MIT",
+      "skills": 15
+    },
+    {
+      "id": "motion-video-kit",
+      "path": "video/promo-demos/motion-video-kit",
+      "url": "https://github.com/echris6/motion-video-kit",
+      "commit": "e4b1c0004080fe6a0deb883631bad5eba1e5f339",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "motionmaxxing",
+      "path": "video/promo-demos/motionmaxxing",
+      "url": "https://github.com/Tejashmakwana/motionmaxxing",
+      "commit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
+      "license": "Apache-2.0",
+      "skills": 1
+    },
+    {
+      "id": "onetake",
+      "path": "video/promo-demos/onetake",
+      "url": "https://github.com/feitangyuan/onetake",
+      "commit": "10ca725efa17697e31fd48394df0921b18509d97",
+      "license": "unknown",
+      "skills": 1
+    },
+    {
+      "id": "paper-collage-ad-codex",
+      "path": "video/promo-demos/paper-collage-ad-codex",
+      "url": "https://github.com/Jane-xiaoer/paper-collage-ad-codex",
+      "commit": "a69c9f56eec57ca19d1c02f6bdcffe573b4324a8",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "product-launch-motion",
+      "path": "video/promo-demos/product-launch-motion",
+      "url": "https://github.com/AbubakrChan/product-launch-motion",
+      "commit": "edbfb105382f21507bad895d8b5f6e0faa67487c",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "take-one",
+      "path": "video/promo-demos/take-one",
+      "url": "https://github.com/talsiach/take-one",
+      "commit": "38eb9030c88d14c12360889cd8317f8ffb81e9ab",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "xilo-opus-video",
+      "path": "video/promo-demos/xilo-opus-video",
+      "url": "https://github.com/Kianzzz/xilo-opus-video",
+      "commit": "f2cd828e2692e7186186408ee01a936707c2c38d",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "laoxu-video-script",
+      "path": "video/scripts-learning/laoxu-video-script",
+      "url": "https://github.com/chenmisss/laoxu-video-script",
+      "commit": "b24ed211c50b9c5151d84ed0422bc83c8fcaae07",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "ll-video-decomposer",
+      "path": "video/scripts-learning/ll-video-decomposer",
+      "url": "https://github.com/liuliu-66-create/ll-video-decomposer",
+      "commit": "5e00606ce3f1708d380cc6e3e337320cc5af2c80",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "minimax-h3-video-reverse-skill",
+      "path": "video/scripts-learning/minimax-h3-video-reverse-skill",
+      "url": "https://github.com/gnipbao/minimax-h3-video-reverse-skill",
+      "commit": "2fd1cc182606b81b69e0a9dca31c6cc7c2e973af",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "qisi-video-remix",
+      "path": "video/scripts-learning/qisi-video-remix",
+      "url": "https://github.com/wyuzhi/qisi-video-remix",
+      "commit": "91138b08e3d25dacaea75770e9722767c39d0f2b",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "reelbench-skills",
+      "path": "video/scripts-learning/reelbench-skills",
+      "url": "https://github.com/eternityspring/reelbench-skills",
+      "commit": "8d8444894524c9beedbf8815dab517afb3ce3cbe",
+      "license": "Apache-2.0",
+      "skills": 3
+    },
+    {
+      "id": "screenwriting-skills",
+      "path": "video/scripts-learning/screenwriting-skills",
+      "url": "https://github.com/jtydhr88/screenwriting-skills",
+      "commit": "81110874ee98d4415f86efb8310e06b0e778e2d9",
+      "license": "MIT",
+      "skills": 27
+    },
+    {
+      "id": "video-script-builder",
+      "path": "video/scripts-learning/video-script-builder",
+      "url": "https://github.com/erduo1998-cell/video-script-builder",
+      "commit": "5c0164235eda7ad7937d3056f24c9265bee9850d",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "video-shot-analysis-feishu",
+      "path": "video/scripts-learning/video-shot-analysis-feishu",
+      "url": "https://github.com/wocha-xiaoli/video-shot-analysis-feishu",
+      "commit": "943f960300111758023b2da2b6802e68642ce9a0",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "viral-video-decomposer",
+      "path": "video/scripts-learning/viral-video-decomposer",
+      "url": "https://github.com/sharon-laicc/viral-video-decomposer",
+      "commit": "34093598d48bda6492f687c5eae3472b782d0637",
+      "license": "MIT",
+      "skills": 3
+    },
+    {
+      "id": "youtube-marketing-skills",
+      "path": "video/scripts-learning/youtube-marketing-skills",
+      "url": "https://github.com/adityaarsharma/youtube-marketing-skills",
+      "commit": "e9136cb39379a82801ee5ae542ff53a1d1109bd2",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "Motion-graphics-skill",
+      "path": "video/shorts-social/Motion-graphics-skill",
+      "url": "https://github.com/mattypark/Motion-graphics-skill",
+      "commit": "5db5896235cb2894dab70a94e89d004dfc28d444",
+      "license": "none-found",
+      "skills": 1
+    },
+    {
+      "id": "ViralForge",
+      "path": "video/shorts-social/ViralForge",
+      "url": "https://github.com/fendouai/ViralForge",
+      "commit": "6a1321624debd214bc15dd9df0864b7ca77c751f",
+      "license": "Apache-2.0",
+      "skills": 1
+    },
+    {
+      "id": "adu-motion-video",
+      "path": "video/shorts-social/adu-motion-video",
+      "url": "https://github.com/adunext/adu-motion-video",
+      "commit": "4ae737a04107083288c02eab5c0861834fcc0364",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "agent-storyboard",
+      "path": "video/shorts-social/agent-storyboard",
+      "url": "https://github.com/Yuuhann1999/agent-storyboard",
+      "commit": "c7cfc543916c738448cb0461e378192477b4daa6",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "claude-animation-skills",
+      "path": "video/shorts-social/claude-animation-skills",
+      "url": "https://github.com/artemnovitckii/claude-animation-skills",
+      "commit": "53f914f7c694b4d4db707e34ebf9af5b3fc18814",
+      "license": "MIT",
+      "skills": 11
+    },
+    {
+      "id": "claude-faceless-shorts-creator",
+      "path": "video/shorts-social/claude-faceless-shorts-creator",
+      "url": "https://github.com/hassancs91/claude-faceless-shorts-creator",
+      "commit": "773054bebbe460de0f31dcfda5315970b1c8b4f2",
+      "license": "MIT",
+      "skills": 5
+    },
+    {
+      "id": "paper-reel",
+      "path": "video/shorts-social/paper-reel",
+      "url": "https://github.com/haiderfarooq3/paper-reel",
+      "commit": "9c5bc57b5e10a0cf07d3935c91c2ac30971c69b2",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "papercut-explainer",
+      "path": "video/shorts-social/papercut-explainer",
+      "url": "https://github.com/0xS4N4TG/papercut-explainer",
+      "commit": "8d791944453f4e4b2d79322016762464173b1829",
+      "license": "MIT",
+      "skills": 9
+    },
+    {
+      "id": "remotion-cuongit-template",
+      "path": "video/shorts-social/remotion-cuongit-template",
+      "url": "https://github.com/Cuongyd196/remotion-cuongit-template",
+      "commit": "206b4b73ba6b04fab802ad8a2ee1381461bd0892",
+      "license": "MIT",
+      "skills": 8
+    },
+    {
+      "id": "stickman-video-director",
+      "path": "video/shorts-social/stickman-video-director",
+      "url": "https://github.com/kaomei/stickman-video-director",
+      "commit": "a54ecaa5eb5442a663371f48de18c69579308300",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "ai-video-marker",
+      "path": "video/stories-animation/ai-video-marker",
+      "url": "https://github.com/Lanqiao-Luca/ai-video-marker",
+      "commit": "1be88688fb5a2f1faf7e92ca5867f23bd0418ba5",
+      "license": "MIT",
+      "skills": 11
+    },
+    {
+      "id": "gflow-cli",
+      "path": "video/stories-animation/gflow-cli",
+      "url": "https://github.com/ffroliva/gflow-cli",
+      "commit": "12c8ddf5ff329a7736cc36773afc2d460fa77158",
+      "license": "MIT",
+      "skills": 22
+    },
+    {
+      "id": "huashu-art-motion",
+      "path": "video/stories-animation/huashu-art-motion",
+      "url": "https://github.com/alchaincyf/huashu-art-motion",
+      "commit": "c1ec25f0f632c0bb392e6f92c5a9b535c3b8ba40",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "lemo-animi",
+      "path": "video/stories-animation/lemo-animi",
+      "url": "https://github.com/lemomo-ai/lemo-animi",
+      "commit": "13f11846500b184ff53aaaa2023b723b01ea6f3e",
+      "license": "CC",
+      "skills": 1
+    },
+    {
+      "id": "make-the-film",
+      "path": "video/stories-animation/make-the-film",
+      "url": "https://github.com/JamesDimachkie/make-the-film",
+      "commit": "04f6df4952349a4f6a3abfb4e542f7e1d3817f78",
+      "license": "Apache-2.0",
+      "skills": 1
+    },
+    {
+      "id": "opus-video-skills",
+      "path": "video/stories-animation/opus-video-skills",
+      "url": "https://github.com/tuzhechen2005/opus-video-skills",
+      "commit": "dafed5bd55eb8bca01baeff2b059cab2446cf042",
+      "license": "MIT",
+      "skills": 2
+    },
+    {
+      "id": "reelmimic",
+      "path": "video/stories-animation/reelmimic",
+      "url": "https://github.com/edenfunf/reelmimic",
+      "commit": "0c3bfa108fbd1eb096756d7e863c85240aec08fa",
+      "license": "MIT",
+      "skills": 36
+    },
+    {
+      "id": "story-to-handdrawn-video",
+      "path": "video/stories-animation/story-to-handdrawn-video",
+      "url": "https://github.com/gnipbao/story-to-handdrawn-video",
+      "commit": "198aefa9b298af3a20d3bd757c93433623d38ccd",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "what-if-animation",
+      "path": "video/stories-animation/what-if-animation",
+      "url": "https://github.com/kelano86/what-if-animation",
+      "commit": "8092fb5e825e55456d1d47fec0ebf595cb93cc0d",
+      "license": "MIT",
+      "skills": 1
+    },
+    {
+      "id": "superpowers",
+      "path": "plugins/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "skills": 15
+    }
+  ]
+}

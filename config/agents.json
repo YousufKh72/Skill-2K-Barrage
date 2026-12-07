@@ -1,0 +1,51 @@
+{
+  "agents": {
+    "claude": {
+      "name": "Claude Code",
+      "detect": ["~/.claude"],
+      "rules_file": "~/.claude/CLAUDE.md",
+      "skills_dir": "~/.claude/skills",
+      "model_light": "haiku",
+      "model_heavy": "sonnet",
+      "hooks": {"format": "claude", "file": "~/.claude/settings.json", "session_start": true, "task_log": true}
+    },
+    "codex": {
+      "name": "Codex CLI",
+      "detect": ["~/.codex"],
+      "rules_file": "~/.codex/AGENTS.md",
+      "skills_dir": "~/.agents/skills",
+      "model_light": "gpt-6-luna",
+      "model_heavy": "gpt-6.2-sol",
+      "hooks": {"format": "codex", "file": "~/.codex/hooks.json", "session_start": true, "task_log": false},
+      "note": "Trust the new hook once with /hooks in Codex."
+    },
+    "gemini": {
+      "name": "Gemini CLI",
+      "detect": ["~/.gemini/settings.json"],
+      "rules_file": "~/.gemini/GEMINI.md",
+      "skills_dir": "~/.gemini/skills",
+      "model_light": "gemini-3-flash-preview",
+      "model_heavy": "gemini-3-pro-preview",
+      "hooks": {"format": "gemini", "file": "~/.gemini/settings.json", "session_start": true, "task_log": false}
+    },
+    "antigravity": {
+      "name": "Antigravity",
+      "detect": ["~/.gemini/config", "~/.gemini/antigravity", "~/.gemini/antigravity-cli"],
+      "rules_file": "~/.gemini/config/rules/skill-kit.md",
+      "skills_dir": "~/.gemini/config/skills",
+      "model_light": "flash",
+      "model_heavy": "pro",
+      "hooks": {"format": "antigravity", "file": "~/.gemini/config/hooks.json", "session_start": true, "task_log": false}
+    },
+    "cursor": {
+      "name": "Cursor (Grok Build)",
+      "detect": ["~/.cursor"],
+      "rules_file": null,
+      "skills_dir": "~/.cursor/skills",
+      "model_light": "composer-2.5",
+      "model_heavy": "inherit",
+      "hooks": {"format": "cursor", "file": "~/.cursor/hooks.json", "session_start": true, "task_log": false},
+      "note": "Cursor keeps user rules in its settings UI: paste LIB/cursor-user-rules.md into Settings > Rules."
+    }
+  }
+}
