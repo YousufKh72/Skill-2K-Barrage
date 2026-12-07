@@ -1,7 +1,5 @@
 # Skill-2K-Barrage
 
-> *A tribute to the Naruto 2K Barrage, the move where one ninja makes a crowd of clones and refuses to stop until someone gives up.*
-
 Your coding agent used to have one skill and a dream. Now it has **2,970 of them**, pinned to exact commits and aimed at whichever task is unlucky enough to be next.
 
 You run one command. It summons a clone army of skills from 127 upstream repos, writes a skill index so your agent can find the right one, tells every agent on your PC (Claude Code, Codex, Gemini CLI, Antigravity, Cursor) how to use them, and teaches each agent to send its cheaper models out as subagents. One lead agent plans; the clones do the legwork, write their work down, and report back. Believe it.
