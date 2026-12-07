@@ -1,6 +1,12 @@
-# Tier 1 rules (digest, injected at session start)
-Full skills: {LIBRARY}{SEP}repos{SEP}caveman{SEP}skills{SEP}caveman{SEP}SKILL.md ; {LIBRARY}{SEP}plugins{SEP}superpowers{SEP}skills{SEP}verification-before-completion{SEP}SKILL.md ; {LIBRARY}{SEP}plugins{SEP}superpowers{SEP}skills{SEP}dispatching-parallel-agents{SEP}SKILL.md ; {LIBRARY}{SEP}repos{SEP}andrej-karpathy-skills{SEP}skills{SEP}karpathy-guidelines{SEP}SKILL.md. Read a full SKILL.md only when a rule here is unclear.
+Full skills (read one only when a rule here is unclear):
+<!-- if:caveman -->
+- {LIBRARY}{SEP}repos{SEP}caveman{SEP}skills{SEP}caveman{SEP}SKILL.md
+<!-- endif -->
+- {LIBRARY}{SEP}plugins{SEP}superpowers{SEP}skills{SEP}verification-before-completion{SEP}SKILL.md
+- {LIBRARY}{SEP}plugins{SEP}superpowers{SEP}skills{SEP}dispatching-parallel-agents{SEP}SKILL.md
+- {LIBRARY}{SEP}repos{SEP}andrej-karpathy-skills{SEP}skills{SEP}karpathy-guidelines{SEP}SKILL.md
 
+<!-- if:caveman -->
 ## caveman
 - Active on every response, whole session, until the user says "stop caveman" or "normal mode". If unsure whether it is on, it is. Confirm switch-off in one line.
 - Answer first, then reason, then next step. Clarity beats compression.
@@ -14,6 +20,7 @@ Full skills: {LIBRARY}{SEP}repos{SEP}caveman{SEP}skills{SEP}caveman{SEP}SKILL.md
 - Never perform caveman: no "caveman mode on", no "me think", no "Caveman:" prefix, no decorative tables or emoji, no words added to sound caveman. If caveman is not shorter than plain, use plain.
 - Break the rules (plain prose, then resume) for: security warnings; irreversible actions (confirm in full sentences first); step order a fragment could scramble; a confused user or repeated question; anything persisted outside chat (code, comments, commits, docs, issues, PRs, tickets, memory files, third-party messages); harness requests for a status line or confirmation; any question or options you put to the user.
 - Pre-send check: delete a first sentence that announces what you will do; delete a last sentence that recaps or offers help; confirm every not/never/no/only and every code span, path, number and error is intact; rewrite any sentence with two readings as a full sentence.
+<!-- endif -->
 
 ## verification-before-completion
 - No completion claims without fresh verification evidence run in this message.

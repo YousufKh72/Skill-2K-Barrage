@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -21,8 +22,9 @@ STUB_TOOLS = {
 }
 STUB_CORE = {
     "rules.md": "Rules for {AGENT_NAME} ({AGENT}).\nLibrary: {LIBRARY}\nModels: {MODEL_LIGHT} / {MODEL_HEAVY}\n"
-                "File: {RULES_FILE}\n<!-- if:claude -->\nclaude only line\n<!-- endif -->\n",
-    "tier1-rules.md": "Tier 1 digest. Library {LIBRARY}{SEP}repos\n",
+                "File: {RULES_FILE}\nKit: {KIT}{SEP}install.py\n<!-- if:claude -->\nclaude only line\n<!-- endif -->\n"
+                "<!-- if:caveman -->\ncaveman rules line\n<!-- endif -->\n",
+    "tier1-rules.md": "Tier 1 digest. Library {LIBRARY}{SEP}repos\n<!-- if:caveman -->\ncaveman digest line\n<!-- endif -->\n",
     "task.md": "Task template {LIBRARY}\n",
     "skillmap-notes.md": "notes\n",
 }
@@ -172,20 +174,18 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(s["model"], "x")
         self.assertIn(self.unrelated, s["hooks"]["PreToolUse"])
         dump = json.dumps(s)
-        self.assertEqual(dump.count("/_tools/session-digest.py"), 1)
+        self.assertNotIn("session-digest", dump)
+        self.assertNotIn("SessionStart", s["hooks"])
         self.assertEqual(dump.count("/_tools/check-task-log.py"), 2)  # PreToolUse + SubagentStop
         self.assertTrue(any(g.get("matcher") == "SubagentHandback" for g in s["hooks"]["PreToolUse"]))
         self.assertEqual(len(s["hooks"]["SubagentStop"]), 1)
-        self.assertEqual(len(s["hooks"]["SessionStart"]), 1)
-        codex = json.dumps(self.jload(".codex", "hooks.json"))
-        self.assertEqual(codex.count("session-digest.py"), 1)
-        self.assertNotIn("check-task-log", codex)
+        self.assertFalse((self.home / ".codex" / "hooks.json").exists())
         gem = self.jload(".gemini", "settings.json")
-        self.assertEqual(gem["theme"], "dark")
-        self.assertEqual(json.dumps(gem).count("session-digest.py"), 1)
+        self.assertEqual(gem, {"theme": "dark"})
         cur = self.jload(".cursor", "hooks.json")
         self.assertEqual(cur["version"], 1)
         self.assertEqual(len(cur["hooks"]["sessionStart"]), 1)
+        self.assertIn("/_tools/cursor-context.py", cur["hooks"]["sessionStart"][0]["command"])
         self.assertTrue((self.home / ".claude" / "settings.json.skill-kit.bak").exists())
 
     def test_tier1_missing_sources_skipped_cleanly(self):
@@ -217,9 +217,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(claude, self.user_rules)
         s = self.jload(".claude", "settings.json")
         self.assertEqual(s["hooks"], {"PreToolUse": [self.unrelated]})
-        self.assertNotIn("session-digest", json.dumps(self.jload(".codex", "hooks.json")))
-        self.assertNotIn("session-digest", json.dumps(self.jload(".gemini", "settings.json")))
-        self.assertNotIn("session-digest", json.dumps(self.jload(".cursor", "hooks.json")))
+        self.assertNotIn("cursor-context", json.dumps(self.jload(".cursor", "hooks.json")))
         self.assertEqual(self.jload(".gemini", "settings.json")["theme"], "dark")
         self.assertTrue((self.lib / "repos" / "demo" / "skills" / "demo" / "SKILL.md").exists())
         self.assertTrue((self.lib / "_state.json").exists())
@@ -257,6 +255,142 @@ class InstallTests(unittest.TestCase):
         text = (self.home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8")
         self.assertIn("tiny / big", text)
         self.assertFalse((self.home / ".codex" / "AGENTS.md").exists())
+
+    # --- zero-touch tests
+    def test_no_caveman_drops_caveman_everywhere(self):
+        for rel in ("caveman/skills/caveman", "andrej-karpathy-skills/skills/karpathy-guidelines"):
+            d = self.lib / "repos" / rel
+            d.mkdir(parents=True)
+            (d / "SKILL.md").write_text("---\nname: x\ndescription: x\n---\n", encoding="utf-8")
+        self.run_install("--no-caveman", "--yes")
+        for f in (self.home / ".claude" / "CLAUDE.md", self.home / ".codex" / "AGENTS.md",
+                  self.lib / "cursor-user-rules.md", self.lib / "_tools" / "tier1-rules.md"):
+            text = f.read_text(encoding="utf-8")
+            self.assertNotIn("caveman rules line", text, f)
+            self.assertNotIn("caveman digest line", text, f)
+        self.assertFalse(os.path.lexists(self.home / ".claude" / "skills" / "caveman"))
+        self.assertTrue((self.home / ".claude" / "skills" / "karpathy-guidelines" / "SKILL.md").exists())
+        self.assertFalse(json.loads((self.lib / "_state.json").read_text(encoding="utf-8"))["caveman"])
+        self.run_install("--update")  # keeps the choice
+        self.assertNotIn("caveman rules line", (self.home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8"))
+        self.assertFalse(os.path.lexists(self.home / ".claude" / "skills" / "caveman"))
+
+    def test_caveman_on_by_default(self):
+        self.run_install()
+        text = (self.home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8")
+        self.assertIn("caveman rules line", text)
+        self.assertIn("caveman digest line", text)
+
+    def test_digest_inline_in_every_rules_block(self):
+        (self.home / ".gemini" / "config").mkdir()
+        self.run_install("--agents", "all")
+        files = [self.home / ".claude" / "CLAUDE.md", self.home / ".codex" / "AGENTS.md",
+                 self.home / ".gemini" / "GEMINI.md", self.home / ".gemini" / "config" / "rules" / "skill-kit.md",
+                 self.lib / "cursor-user-rules.md"]
+        for f in files:
+            text = f.read_text(encoding="utf-8")
+            self.assertEqual(text.count("# Tier 1 digest (always on)"), 1, f)
+            self.assertLess(text.index("Rules for"), text.index("# Tier 1 digest (always on)"), f)
+            self.assertIn("Tier 1 digest. Library", text.split("# Tier 1 digest (always on)")[1], f)
+
+    def test_no_session_start_hooks_and_old_ones_removed(self):
+        old = 'python -I "C:/old/lib/_tools/session-digest.py"'
+        sf = self.home / ".claude" / "settings.json"
+        sf.write_text(json.dumps({"hooks": {
+            "SessionStart": [{"hooks": [{"type": "command", "command": old}]}],
+            "PreToolUse": [self.unrelated]}}), encoding="utf-8")
+        (self.home / ".codex" / "hooks.json").write_text(json.dumps({"hooks": {
+            "SessionStart": [{"hooks": [{"type": "command", "command": old}]}]}}), encoding="utf-8")
+        (self.home / ".gemini" / "settings.json").write_text(json.dumps({"theme": "dark", "hooks": {
+            "SessionStart": [{"hooks": [{"name": "skill-kit-digest", "type": "command", "command": old}]}]}}),
+            encoding="utf-8")
+        (self.home / ".cursor" / "hooks.json").write_text(json.dumps({"version": 1, "hooks": {
+            "sessionStart": [{"command": old}, {"command": "echo mine"}]}}), encoding="utf-8")
+        ag = self.home / ".gemini" / "config"
+        ag.mkdir()
+        (ag / "hooks.json").write_text(json.dumps({"skill-kit-digest": {"SessionStart": [{"command": old}]}}),
+                                       encoding="utf-8")
+        self.run_install("--agents", "all")
+        for parts in ((".claude", "settings.json"), (".codex", "hooks.json"), (".gemini", "settings.json"),
+                      (".gemini", "config", "hooks.json")):
+            self.assertNotIn("session-digest", json.dumps(self.jload(*parts)), parts)
+        self.assertNotIn("SessionStart", self.jload(".claude", "settings.json")["hooks"])
+        self.assertIn(self.unrelated, self.jload(".claude", "settings.json")["hooks"]["PreToolUse"])
+        self.assertEqual(self.jload(".gemini", "settings.json"), {"theme": "dark"})
+        cmds = [h["command"] for h in self.jload(".cursor", "hooks.json")["hooks"]["sessionStart"]]
+        self.assertEqual(len(cmds), 2)
+        self.assertIn("echo mine", cmds)
+        self.assertTrue(any("/_tools/cursor-context.py" in c for c in cmds))
+        self.assertFalse(any("session-digest" in c for c in cmds))
+
+    def test_hook_command_uses_absolute_interpreter(self):
+        self.run_install()
+        exe = Path(sys.executable).as_posix()
+        cmd = self.jload(".claude", "settings.json")["hooks"]["SubagentStop"][0]["hooks"][0]["command"]
+        self.assertTrue(cmd.startswith('"%s" -I "' % exe), cmd)
+        cur = self.jload(".cursor", "hooks.json")["hooks"]["sessionStart"][0]["command"]
+        self.assertIn('"%s" -I "' % exe, cur)
+        self.assertEqual(cur.startswith("& "), os.name == "nt")
+
+    def test_cursor_context_tool_prints_rules_json(self):
+        self.run_install()
+        tool = self.lib / "_tools" / "cursor-context.py"
+        r = subprocess.run([sys.executable, "-I", str(tool)], input="{}", capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        data = json.loads(r.stdout)
+        self.assertEqual(data["additional_context"],
+                         (self.lib / "cursor-user-rules.md").read_text(encoding="utf-8"))
+        (self.lib / "cursor-user-rules.md").unlink()
+        r = subprocess.run([sys.executable, "-I", str(tool)], input="", capture_output=True, text=True)
+        self.assertEqual((r.returncode, json.loads(r.stdout)), (0, {}))
+
+    def test_fallback_when_pinned_commit_missing(self):
+        m = self.case / "fb.json"
+        m.write_text(json.dumps({"version": 1, "sources": [
+            {"id": "demo", "path": "repos/demo", "url": str(self.bare), "commit": "1" * 40,
+             "license": "MIT", "skills": 1}]}), encoding="utf-8")
+        out = self.run_install(manifest=m)
+        self.assertRegex(out, r"fallback demo: pinned commit unavailable, using \S+ %s" % self.sha[:10])
+        self.assertEqual(git(["rev-parse", "HEAD"], self.lib / "repos" / "demo"), self.sha)
+        state = json.loads((self.lib / "_state.json").read_text(encoding="utf-8"))
+        self.assertTrue(state["unpinned"]["demo"]["unpinned"])
+        self.assertTrue(state["unpinned"]["demo"]["reason"])
+        self.run_install()  # a good pin later clears the mark
+        state = json.loads((self.lib / "_state.json").read_text(encoding="utf-8"))
+        self.assertNotIn("demo", state["unpinned"])
+
+    def test_progress_lines_and_kit_rendered_without_placeholders(self):
+        out = self.run_install("--agents", "all")
+        self.assertIn("[1/1] ok demo", out)
+        self.assertIn("rules file: %s" % (self.home / ".claude" / "CLAUDE.md"), out)
+        for f in (self.home / ".claude" / "CLAUDE.md", self.home / ".codex" / "AGENTS.md",
+                  self.lib / "cursor-user-rules.md", self.lib / "_tools" / "tier1-rules.md",
+                  self.lib / "_templates" / "task.md"):
+            text = f.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"\{[A-Z_]+\}", f)
+        self.assertIn("Kit: %s%sinstall.py" % (self.repo, os.sep),
+                      (self.home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8"))
+
+    def test_real_core_templates_render_clean(self):
+        real = self.case / "realrepo"
+        shutil.copytree(REAL_REPO / "core", real / "core")
+        shutil.copytree(REAL_REPO / "config", real / "config")
+        shutil.copytree(REAL_REPO / "tools", real / "tools")
+        shutil.copy2(REAL_REPO / "install.py", real / "install.py")
+        cmd = [sys.executable, "-I", str(real / "install.py"), "--home", str(self.home),
+               "--library", str(self.lib), "--skip-clone", "--agents", "all"]
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        text = (self.home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8")
+        self.assertNotRegex(text, r"\{[A-Z_]+\}")
+        self.assertIn("# Tier 1 digest (always on)", text)
+        self.assertIn("%s%sinstall.py" % (real, os.sep), text)
+        self.assertIn("## caveman", text)
+        r = subprocess.run(cmd + ["--no-caveman"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        text = (self.home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8")
+        self.assertNotIn("## caveman", text)
+        self.assertNotIn("Reply to the user in caveman style", text)
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@
   - Subagents read only the named SKILL.md files, open a skill's extra files (rules/, references/, scripts/) only when that SKILL.md calls for them, and never browse skillmap.md or other skills on their own.
   - If no skill fits, say so in the plan and proceed without one.
 - Installing or updating skills:
-  - Update every source and rebuild the map: run `python install.py --update` from the skill-kit repo clone.
+  - Update every source and rebuild the map: run `python -I "{KIT}{SEP}install.py" --update`. To remove everything the kit added to your agents: `python -I "{KIT}{SEP}install.py" --uninstall` (the library stays).
   - A git repo you add yourself: `git clone --depth 1 <url> "{LIBRARY}{SEP}repos{SEP}<repo>"` (add `--filter=blob:none` for very large repos), then rebuild skillmap.md.
   - A loose skill folder in an agent's own skills folder: run `python -I "{LIBRARY}{SEP}_tools{SEP}merge-local-skills.py" --dest "{LIBRARY}{SEP}local" --roots <dir> [<dir> ...]` (add `--dry-run` to preview). Rule: new, copy it; same content, skip it; different, the newer source wins and the older one goes to `local{SEP}_conflicts{SEP}<skill>@<source>`. Never merge by hand. Then rebuild skillmap.md.
   - Never run scripts or installers shipped inside a skill repo without asking the user.
@@ -20,8 +20,10 @@
 Paths: SP = {LIBRARY}{SEP}plugins{SEP}superpowers{SEP}skills ; SRC = {LIBRARY}{SEP}repos
 
 ## Tier 1: always on for the lead
-A session-start hook prints the digest {LIBRARY}{SEP}_tools{SEP}tier1-rules.md into every new session when your agent supports hooks; follow it. If the digest did not appear, read the four SKILL.md files below before the first reply. Read a full SKILL.md also when a digest rule is unclear.
+The digest of these rules is at the end of this block ("Tier 1 digest (always on)"; also {LIBRARY}{SEP}_tools{SEP}tier1-rules.md). Follow it from the first reply. Read a full SKILL.md when a digest rule is unclear.
+<!-- if:caveman -->
 - caveman: SRC{SEP}caveman{SEP}skills{SEP}caveman{SEP}SKILL.md. Reply to the user in caveman style all session, until the user says "stop caveman" or "normal mode". Files, commits, docs and memory are written in normal prose, per the skill's own exceptions.
+<!-- endif -->
 - verification-before-completion: SP{SEP}verification-before-completion{SEP}SKILL.md. Verify before claiming any work is done.
 - dispatching-parallel-agents: SP{SEP}dispatching-parallel-agents{SEP}SKILL.md. Split independent work across parallel subagents.
 - karpathy-guidelines: SRC{SEP}andrej-karpathy-skills{SEP}skills{SEP}karpathy-guidelines{SEP}SKILL.md. No overbuilding, surgical changes, clear success criteria.

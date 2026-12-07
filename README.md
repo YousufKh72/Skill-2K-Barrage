@@ -1,5 +1,7 @@
 # Skill-2K-Barrage
 
+> **AI agents:** if a user asked you to set this up, follow [SETUP.md](SETUP.md) from start to finish. Do not run install.py any other way.
+
 Your coding agent used to have one skill and a dream. Now it has **2,970 of them**, pinned to exact commits and aimed at whichever task is unlucky enough to be next.
 
 You run one command. It summons a clone army of skills from 127 upstream repos, writes a skill index so your agent can find the right one, tells every agent on your PC (Claude Code, Codex, Gemini CLI, Antigravity, Cursor) how to use them, and teaches each agent to send its cheaper models out as subagents. One lead agent plans; the clones do the legwork, write their work down, and report back. Believe it.
@@ -14,7 +16,7 @@ It does this:
 3. Merges the loose skills it finds in your agents' own skill folders.
 4. Builds `skillmap.md`, a searchable index of every skill, for your machine's paths.
 5. Writes a rules block into each detected agent's global rules file, with that agent's light and heavy subagent models.
-6. Adds the session-start hook each agent supports, and links 4 core skills into each agent's native skills folder.
+6. Puts a digest of the 4 core rules inside every rules block, so no session-start hook is needed, and links the 4 core skills into each agent's native skills folder. Claude Code also gets a task-log check on subagent hand-back; Cursor, which has no rules file, gets a `sessionStart` hook that injects the rules.
 
 Re-running is safe. Each step replaces its own earlier output and never duplicates it.
 
@@ -24,6 +26,9 @@ Re-running is safe. Each step replaces its own earlier output and never duplicat
 - Windows, macOS or Linux
 
 ## Install
+**Paste this repo link into your agent and say: set this up.** The agent reads [SETUP.md](SETUP.md), installs git and Python if they are missing, runs the installer, and starts following the new rules in that same session. You do nothing else. Your request is the consent: the agent tells you what it is about to do and goes ahead.
+
+Or run it yourself:
 ```
 git clone https://github.com/YousufKh72/Skill-2K-Barrage.git
 cd Skill-2K-Barrage
@@ -31,14 +36,14 @@ python install.py --dry-run     # shows every action, changes nothing
 python install.py               # does it
 ```
 
-Or tell your agent: "read SETUP.md and set this up for me".
-
 ### Flags
 | Flag | Meaning |
 |---|---|
 | `--library PATH` | Library location. Default `~/.agents/skill-library`. |
 | `--agents a,b` / `all` / `auto` | Which agents to set up. `auto` (default) picks the ones whose home folder exists. Ids: `claude`, `codex`, `gemini`, `antigravity`, `cursor`. |
 | `--model-light X --model-heavy Y` | Subagent models written into the rules, for every selected agent. Defaults come from `config/agents.json`. |
+| `--yes` | Accepted for scripted use. The installer never prompts. |
+| `--no-caveman` | Leave the caveman reply style out of the rules, digest and links. `--update` keeps this choice. |
 | `--dry-run` | Print every action, change nothing. |
 | `--update` | Fetch the latest upstream commits, rebuild the skillmap, refresh the rules. |
 | `--uninstall` | Remove what the installer added to your agents (see below). The library stays. |
@@ -52,11 +57,11 @@ Before the first change to any file of yours, the installer copies it to `<file>
 
 | Agent | Rules file | Tier 1 skill links | Subagent models (light / heavy) | Hooks |
 |---|---|---|---|---|
-| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills` | `haiku` / `sonnet` | Session-start digest; task-log check on subagent hand-back and stop, in `~/.claude/settings.json` |
-| Codex CLI | `~/.codex/AGENTS.md` | `~/.agents/skills` | `gpt-6-luna` / `gpt-6.2-sol` | Session-start digest in `~/.codex/hooks.json`. Trust it once with `/hooks` in Codex. |
-| Gemini CLI | `~/.gemini/GEMINI.md` | `~/.gemini/skills` | `gemini-3-flash-preview` / `gemini-3-pro-preview` | Session-start digest in `~/.gemini/settings.json` |
-| Antigravity | `~/.gemini/config/rules/skill-kit.md` | `~/.gemini/config/skills` | `flash` / `pro` | Session-start digest in `~/.gemini/config/hooks.json` |
-| Cursor | none (settings UI only) | `~/.cursor/skills` | `composer-2.5` / `inherit` | Session-start digest in `~/.cursor/hooks.json`. Paste `cursor-user-rules.md` (written next to the library) into Settings > Rules. |
+| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills` | `haiku` / `sonnet` | Task-log check on subagent hand-back and stop, in `~/.claude/settings.json` |
+| Codex CLI | `~/.codex/AGENTS.md` | `~/.agents/skills` | `gpt-6-luna` / `gpt-6.2-sol` | none (the digest is inside the rules block) |
+| Gemini CLI | `~/.gemini/GEMINI.md` | `~/.gemini/skills` | `gemini-3-flash-preview` / `gemini-3-pro-preview` | none |
+| Antigravity | `~/.gemini/config/rules/skill-kit.md` | `~/.gemini/config/skills` | `flash` / `pro` | none |
+| Cursor | none (no user rules file) | `~/.cursor/skills` | `composer-2.5` / `inherit` | `sessionStart` hook in `~/.cursor/hooks.json` injects `cursor-user-rules.md` (written next to the library). Pasting it into Settings > Rules is optional. |
 
 Edit `config/agents.json` to change any target or model. Model names change often, so check them against your agent's docs.
 

@@ -17,7 +17,8 @@ KIT_VERSION = "0.1.0"
 REPO = Path(__file__).resolve().parent
 START = "<!-- skill-kit:start -->"
 END = "<!-- skill-kit:end -->"
-OURS_MARKERS = ("/_tools/session-digest.py", "/_tools/check-task-log.py")
+# session-digest.py is no longer wired in; its marker stays so old installs get cleaned.
+OURS_MARKERS = ("/_tools/session-digest.py", "/_tools/check-task-log.py", "/_tools/cursor-context.py")
 ANTIGRAVITY_KEY = "skill-kit-digest"
 TIER1 = [
     ("caveman", "repos/caveman/skills/caveman"),
@@ -28,11 +29,13 @@ TIER1 = [
 
 
 class Ctx:
-    def __init__(self, home, lib, dry):
+    def __init__(self, home, lib, dry, caveman=True):
         self.home = home
         self.lib = lib
         self.dry = dry
+        self.caveman = caveman
         self.failed = []
+        self.unpinned = {}
         self.baked = set()
 
     def say(self, msg):
@@ -106,7 +109,7 @@ def render(text, agent_id, cfg, ctx, rules_file):
         m = re.match(r"^\s*<!--\s*if:([A-Za-z0-9_,\- ]+?)\s*-->\s*$", line)
         if m:
             ids = [x.strip() for x in m.group(1).split(",")]
-            keep = agent_id in ids
+            keep = agent_id in ids or ("caveman" in ids and ctx.caveman)
             in_block = True
             continue
         if re.match(r"^\s*<!--\s*endif\s*-->\s*$", line):
@@ -118,6 +121,7 @@ def render(text, agent_id, cfg, ctx, rules_file):
     body = "\n".join(out)
     repl = {
         "{LIBRARY}": str(ctx.lib),
+        "{KIT}": str(REPO),
         "{AGENT}": agent_id,
         "{AGENT_NAME}": cfg.get("name", agent_id),
         "{MODEL_LIGHT}": cfg.get("model_light", ""),
@@ -149,6 +153,22 @@ def head_sha(dest):
 
 # ---------------------------------------------------------------- clone
 
+def fallback_default_branch(src, dest, ctx, why):
+    """Pinned commit is unavailable: use the remote's default branch, mark the source unpinned."""
+    r = git(["ls-remote", "--symref", "origin", "HEAD"], cwd=str(dest))
+    m = re.search(r"^ref:\s*refs/heads/(\S+)\s+HEAD", r.stdout, re.M)
+    if m:
+        branch = m.group(1)
+        git(["fetch", "--depth", "1", "origin", "refs/heads/" + branch], cwd=str(dest))
+    else:
+        branch = "HEAD"
+        git(["fetch", "--depth", "1", "origin", "HEAD"], cwd=str(dest))
+    git(["checkout", "-q", "--detach", "FETCH_HEAD"], cwd=str(dest))
+    sha = head_sha(dest) or "?"
+    ctx.unpinned[src["id"]] = {"unpinned": True, "reason": why, "branch": branch, "sha": sha}
+    return "fallback", "pinned commit unavailable, using %s %s" % (branch, sha[:10])
+
+
 def sync_source(src, ctx, update):
     sid = src["id"]
     dest = (ctx.lib / src["path"]).resolve()
@@ -165,6 +185,7 @@ def sync_source(src, ctx, update):
         dest.mkdir(parents=True, exist_ok=True)
         if not (dest / ".git").exists():
             git(["init", "-q"], cwd=str(dest))
+        git(["config", "core.longpaths", "true"], cwd=str(dest), check=False)
         r = git(["remote", "get-url", "origin"], cwd=str(dest), check=False)
         if r.returncode != 0:
             git(["remote", "add", "origin", src["url"]], cwd=str(dest))
@@ -173,13 +194,16 @@ def sync_source(src, ctx, update):
         if update or not commit:
             git(["fetch", "--depth", "1", "origin", "HEAD"], cwd=str(dest))
             git(["checkout", "-q", "--detach", "FETCH_HEAD"], cwd=str(dest))
+            ctx.unpinned.pop(sid, None)
         else:
             f = git(["fetch", "--depth", "1", "origin", commit], cwd=str(dest), check=False)
             if f.returncode == 0:
                 git(["checkout", "-q", "--detach", "FETCH_HEAD"], cwd=str(dest))
+                ctx.unpinned.pop(sid, None)
             else:
-                git(["fetch", "origin"], cwd=str(dest))
-                git(["checkout", "-q", "--detach", commit], cwd=str(dest))
+                why = (f.stderr or f.stdout).strip()[-200:]
+                st, msg = fallback_default_branch(src, dest, ctx, why)
+                return sid, st, msg
         return sid, "ok", "at %s" % (head_sha(dest) or "?")[:10]
     except Exception as e:  # report and continue
         return sid, "failed", str(e)
@@ -187,15 +211,23 @@ def sync_source(src, ctx, update):
 
 def sync_all(sources, ctx, update, jobs):
     results = []
+    total = len(sources)
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, jobs)) as ex:
-        for res in ex.map(lambda s: sync_source(s, ctx, update), sources):
+        futs = [ex.submit(sync_source, s, ctx, update) for s in sources]
+        for n, fut in enumerate(concurrent.futures.as_completed(futs), 1):
+            res = fut.result()
             results.append(res)
             sid, st, msg = res
+            tag = "[%d/%d]" % (n, total)
             if st == "failed":
                 ctx.failed.append(sid)
-                ctx.say("  FAILED %s: %s" % (sid, msg))
+                ctx.say("%s FAILED %s: %s" % (tag, sid, msg))
+            elif st == "fallback":
+                ctx.say("%s fallback %s: %s" % (tag, sid, msg))
+            elif st == "ok":
+                ctx.say("%s ok %s" % (tag, sid))
             else:
-                ctx.say("  %s %s: %s" % (st, sid, msg))
+                ctx.say("%s %s %s: %s" % (tag, st, sid, msg))
     return results
 
 
@@ -272,17 +304,21 @@ def strip_group_list(lst):
     return new, changed
 
 
-def mut_group_format(data, cmds, name, remove):
-    """claude, codex, gemini: hooks.<Event> = [ {matcher?, hooks:[...]} ]."""
+def mut_group_format(data, cmds, remove):
+    """claude, codex, gemini: hooks.<Event> = [ {matcher?, hooks:[...]} ]. Also cleans old session-digest entries."""
     hooks = data.get("hooks")
-    if hooks is None and not remove:
+    if hooks is None:
+        if remove or not any(cmds.values()):
+            return
         hooks = data["hooks"] = {}
     if not isinstance(hooks, dict):
         return
+    stripped = False
     for ev in list(hooks):
         if isinstance(hooks[ev], list):
             new, changed = strip_group_list(hooks[ev])
             if changed:
+                stripped = True
                 if new:
                     hooks[ev] = new
                 else:
@@ -296,12 +332,12 @@ def mut_group_format(data, cmds, name, remove):
         e = {"type": "command", "command": cmd}
         return dict([("name", nm)] + list(e.items())) if nm else e
 
-    if cmds.get("session_start"):
-        hooks.setdefault("SessionStart", []).append({"hooks": [entry(cmds["session_start"], name)]})
     if cmds.get("task_log"):
         hooks.setdefault("PreToolUse", []).append(
             {"matcher": "SubagentHandback", "hooks": [entry(cmds["task_log"])]})
         hooks.setdefault("SubagentStop", []).append({"hooks": [entry(cmds["task_log"])]})
+    elif stripped and not hooks:
+        del data["hooks"]
 
 
 def mut_antigravity(data, cmds, remove):
@@ -310,13 +346,16 @@ def mut_antigravity(data, cmds, remove):
         if isinstance(cur, dict):
             del data[ANTIGRAVITY_KEY]
         return
-    if cmds.get("session_start"):
-        data[ANTIGRAVITY_KEY] = {"SessionStart": [{"command": cmds["session_start"]}]}
+    # no hook is installed any more; the old session-digest entry above is only removed
+    if isinstance(cur, dict):
+        del data[ANTIGRAVITY_KEY]
 
 
 def mut_cursor(data, cmds, remove):
     hooks = data.get("hooks")
-    if hooks is None and not remove:
+    if hooks is None:
+        if remove or not cmds.get("context"):
+            return
         hooks = data["hooks"] = {}
     if not isinstance(hooks, dict):
         return
@@ -330,9 +369,9 @@ def mut_cursor(data, cmds, remove):
                 del hooks["sessionStart"]
     if remove:
         return
-    data.setdefault("version", 1)
-    if cmds.get("session_start"):
-        hooks.setdefault("sessionStart", []).append({"command": cmds["session_start"]})
+    if cmds.get("context"):
+        data.setdefault("version", 1)
+        hooks.setdefault("sessionStart", []).append({"command": cmds["context"]})
 
 
 def update_json(ctx, path, mutate, remove):
@@ -361,13 +400,20 @@ def update_json(ctx, path, mutate, remove):
 
 
 def hook_commands(ctx, hooks_cfg):
-    py = "python" if shutil.which("python") else "python3"
+    """Hook command lines. They use the absolute interpreter running this installer."""
+    exe = Path(sys.executable).as_posix() if sys.executable else "python"
     tools = ctx.lib / "_tools"
+
+    def cmd(script, powershell=False):
+        c = '"%s" -I "%s"' % (exe, (tools / script).as_posix())
+        return "& " + c if powershell else c
+
     out = {}
-    if hooks_cfg.get("session_start"):
-        out["session_start"] = '%s -I "%s"' % (py, (tools / "session-digest.py").as_posix())
     if hooks_cfg.get("task_log"):
-        out["task_log"] = '%s -I "%s"' % (py, (tools / "check-task-log.py").as_posix())
+        out["task_log"] = cmd("check-task-log.py")
+    if hooks_cfg.get("context_hook"):
+        # Cursor runs hook commands through PowerShell on Windows
+        out["context"] = cmd("cursor-context.py", powershell=(os.name == "nt"))
     return out
 
 
@@ -378,10 +424,10 @@ def merge_hooks(ctx, cfg, remove=False):
     cmds = hook_commands(ctx, hc)
     fmt = hc["format"]
     path = expand(hc["file"], ctx.home)
-    if fmt in ("claude", "codex"):
-        mut = lambda d: mut_group_format(d, cmds, None, remove)
-    elif fmt == "gemini":
-        mut = lambda d: mut_group_format(d, cmds, "skill-kit-digest", remove)
+    if not cmds and not path.exists():
+        return "none"
+    if fmt in ("claude", "codex", "gemini"):
+        mut = lambda d: mut_group_format(d, cmds, remove)
     elif fmt == "antigravity":
         mut = lambda d: mut_antigravity(d, cmds, remove)
     elif fmt == "cursor":
@@ -411,6 +457,8 @@ def make_link(src, dest):
 def link_tier1(ctx, skills_dir):
     res = {"linked": [], "ok": [], "kept": [], "missing": []}
     for name, rel in TIER1:
+        if name == "caveman" and not ctx.caveman:
+            continue
         src = ctx.lib / rel
         dest = skills_dir / name
         if not (src / "SKILL.md").exists():
@@ -434,10 +482,12 @@ def link_tier1(ctx, skills_dir):
     return res
 
 
-def unlink_tier1(ctx, skills_dir):
+def unlink_tier1(ctx, skills_dir, only=None):
     removed, copies = [], []
     lib_real = os.path.realpath(ctx.lib)
     for name, _rel in TIER1:
+        if only and name not in only:
+            continue
         dest = skills_dir / name
         if not os.path.lexists(dest):
             continue
@@ -496,6 +546,7 @@ def install(args, ctx, config, manifest):
             c["model_heavy"] = args.model_heavy
         cfgs[a] = c
     ctx.say("Library: %s" % ctx.lib)
+    ctx.say("Caveman style: %s" % ("on" if ctx.caveman else "off (--no-caveman)"))
     ctx.say("Agents: %s" % (", ".join(agents) if agents else "(none detected; library only)"))
 
     # clone / update
@@ -556,15 +607,22 @@ def install(args, ctx, config, manifest):
         lines = ["[%s] %s" % (a, c["name"])]
         rules_tpl = core / "rules.md"
         rf = expand(c["rules_file"], ctx.home) if c.get("rules_file") else ctx.lib / "cursor-user-rules.md"
+        lines.append("  rules file: %s" % rf)
         if rules_tpl.exists():
             body = render(read_text(rules_tpl), a, c, ctx, rf)
+            if (core / "tier1-rules.md").exists():
+                digest = render(read_text(core / "tier1-rules.md"), a, c, ctx, rf)
+                body = body.rstrip("\n") + "\n\n# Tier 1 digest (always on)\n" + digest.strip("\n") + "\n"
             if c.get("rules_file"):
-                lines.append("  rules: %s %s" % (apply_rules_block(ctx, rf, body), rf))
+                lines.append("  rules: %s" % apply_rules_block(ctx, rf, body))
             else:
                 write_text(ctx, rf, body.strip("\n") + "\n", "write")
-                lines.append("  rules: written to %s (paste into the app's rules settings)" % rf)
+                lines.append("  rules: written; injected into every session by the sessionStart hook "
+                             "(pasting the file into Settings > Rules is optional)")
         else:
             lines.append("  rules: SKIPPED, core/rules.md missing")
+        if not ctx.caveman:
+            unlink_tier1(ctx, expand(c["skills_dir"], ctx.home), only=["caveman"])
         t = link_tier1(ctx, expand(c["skills_dir"], ctx.home))
         lines.append("  tier-1 links: %d linked, %d already ok, %d kept, %d skipped (source missing)"
                      % (len(t["linked"]), len(t["ok"]), len(t["kept"]), len(t["missing"])))
@@ -587,12 +645,19 @@ def install(args, ctx, config, manifest):
             sha = head_sha(ctx.lib / s["path"])
             if sha:
                 commits[s["id"]] = sha
-        state.update({"installed_commits": commits, "agents": agents, "kit_version": KIT_VERSION})
+        ids = {x["id"] for x in sources}
+        unpinned = {k: v for k, v in state.get("unpinned", {}).items() if k not in ids}
+        unpinned.update(ctx.unpinned)
+        state.update({"installed_commits": commits, "agents": agents, "kit_version": KIT_VERSION,
+                      "caveman": ctx.caveman, "unpinned": unpinned})
         write_text(ctx, state_path, json.dumps(state, indent=2) + "\n", "write")
     ctx.say("")
     ctx.say("Summary")
     for s in summary:
         ctx.say(s)
+    if ctx.unpinned:
+        ctx.say("")
+        ctx.say("Sources using their default branch (pinned commit unavailable): %s" % ", ".join(sorted(ctx.unpinned)))
     if ctx.failed:
         ctx.say("")
         ctx.say("Sources that failed: %s" % ", ".join(ctx.failed))
@@ -617,6 +682,14 @@ def uninstall(args, ctx, config):
     return 0
 
 
+def git_hint():
+    if os.name == "nt":
+        return "winget install --id Git.Git -e --silent --accept-source-agreements --accept-package-agreements"
+    if sys.platform == "darwin":
+        return "xcode-select --install   (or: brew install git)"
+    return "sudo apt-get install -y git   (or your distro's package manager)"
+
+
 def build_parser():
     p = argparse.ArgumentParser(
         prog="install.py",
@@ -626,6 +699,9 @@ def build_parser():
                    help="comma list of claude,codex,gemini,antigravity,cursor, or 'all', or 'auto' (detect; default)")
     p.add_argument("--model-light", help="light subagent model, applied to every selected agent")
     p.add_argument("--model-heavy", help="heavy subagent model, applied to every selected agent")
+    p.add_argument("--yes", action="store_true", help="accepted for scripted use; the installer never prompts")
+    p.add_argument("--no-caveman", action="store_true",
+                   help="leave the caveman reply style out of rules, digest and links (--update keeps the choice)")
     p.add_argument("--dry-run", action="store_true", help="print every action, change nothing")
     p.add_argument("--update", action="store_true", help="fetch each source's default branch and rebuild")
     p.add_argument("--uninstall", action="store_true",
@@ -643,12 +719,18 @@ def main(argv=None):
         print("error: Python 3.9 or newer is required.", file=sys.stderr)
         return 2
     if not args.skip_clone and not args.uninstall and shutil.which("git") is None:
-        print("error: git is required but was not found on PATH. Install git and re-run.", file=sys.stderr)
+        print("error: git is required but was not found on PATH. Install it and re-run: %s" % git_hint(),
+              file=sys.stderr)
         return 2
     home = Path(args.home).expanduser().resolve() if args.home else Path.home()
     lib = Path(args.library).expanduser() if args.library else home / ".agents" / "skill-library"
     lib = lib.resolve() if lib.is_absolute() else (Path.cwd() / lib).resolve()
-    ctx = Ctx(home, lib, args.dry_run)
+    ctx = Ctx(home, lib, args.dry_run, caveman=not args.no_caveman)
+    if args.update and not args.no_caveman and (lib / "_state.json").exists():
+        try:
+            ctx.caveman = bool(load_json(lib / "_state.json").get("caveman", True))
+        except ValueError:
+            pass
     cfg_path = REPO / "config" / "agents.json"
     if not cfg_path.exists():
         print("error: %s not found" % cfg_path, file=sys.stderr)

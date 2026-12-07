@@ -7,7 +7,7 @@
       "skills_dir": "~/.claude/skills",
       "model_light": "haiku",
       "model_heavy": "sonnet",
-      "hooks": {"format": "claude", "file": "~/.claude/settings.json", "session_start": true, "task_log": true}
+      "hooks": {"format": "claude", "file": "~/.claude/settings.json", "task_log": true}
     },
     "codex": {
       "name": "Codex CLI",
@@ -16,8 +16,7 @@
       "skills_dir": "~/.agents/skills",
       "model_light": "gpt-6-luna",
       "model_heavy": "gpt-6.2-sol",
-      "hooks": {"format": "codex", "file": "~/.codex/hooks.json", "session_start": true, "task_log": false},
-      "note": "Trust the new hook once with /hooks in Codex."
+      "hooks": {"format": "codex", "file": "~/.codex/hooks.json", "task_log": false}
     },
     "gemini": {
       "name": "Gemini CLI",
@@ -26,7 +25,7 @@
       "skills_dir": "~/.gemini/skills",
       "model_light": "gemini-3-flash-preview",
       "model_heavy": "gemini-3-pro-preview",
-      "hooks": {"format": "gemini", "file": "~/.gemini/settings.json", "session_start": true, "task_log": false}
+      "hooks": {"format": "gemini", "file": "~/.gemini/settings.json", "task_log": false}
     },
     "antigravity": {
       "name": "Antigravity",
@@ -35,7 +34,7 @@
       "skills_dir": "~/.gemini/config/skills",
       "model_light": "flash",
       "model_heavy": "pro",
-      "hooks": {"format": "antigravity", "file": "~/.gemini/config/hooks.json", "session_start": true, "task_log": false}
+      "hooks": {"format": "antigravity", "file": "~/.gemini/config/hooks.json", "task_log": false}
     },
     "cursor": {
       "name": "Cursor (Grok Build)",
@@ -44,8 +43,8 @@
       "skills_dir": "~/.cursor/skills",
       "model_light": "composer-2.5",
       "model_heavy": "inherit",
-      "hooks": {"format": "cursor", "file": "~/.cursor/hooks.json", "session_start": true, "task_log": false},
-      "note": "Cursor keeps user rules in its settings UI: paste LIB/cursor-user-rules.md into Settings > Rules."
+      "hooks": {"format": "cursor", "file": "~/.cursor/hooks.json", "context_hook": true, "task_log": false},
+      "note": "Cursor has no rules file: the sessionStart hook injects cursor-user-rules.md into every chat. Pasting it into Settings > Rules is optional."
     }
   }
 }
